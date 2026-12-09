@@ -1,7 +1,7 @@
 {
   "name": "ngff-skills",
   "description": "OME-Zarr (OME-NGFF) specifications as agent skills",
-  "owner": { "name": "German BioImaging" },
+  "owner": { "name": "lubianat" },
   "plugins": [
     {
       "name": "ngff",

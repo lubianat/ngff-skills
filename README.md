@@ -5,7 +5,7 @@ The [OME-Zarr (OME-NGFF) specification](https://github.com/ome/ngff-spec) packag
 ## Install (Claude Code)
 
 ```
-/plugin marketplace add german-bioimaging/ngff-skills
+/plugin marketplace add lubianat/ngff-skills
 /plugin install ngff@ngff-skills
 ```
 
@@ -27,7 +27,7 @@ git clone --depth 1 https://github.com/ome/ngff
 To trigger it from ngff-spec's release workflow (needs a token that can write to this repo):
 
 ```sh
-gh api repos/german-bioimaging/ngff-skills/dispatches -f event_type=spec-released
+gh api repos/lubianat/ngff-skills/dispatches -f event_type=spec-released
 ```
 
 Released versions are the release branches of ome/ngff-spec listed in `build.sh`; add one there when a version is released.
