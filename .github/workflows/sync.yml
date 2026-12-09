@@ -1,0 +1,19 @@
+name: sync-spec
+on:
+  repository_dispatch: { types: [spec-released] }  # optional ping from ome/ngff-spec
+  schedule: [{ cron: "0 3 * * 1" }]                  # weekly
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: ome/ngff-spec, path: ngff-spec, fetch-depth: 0 }
+      - run: ./build.sh ngff-spec
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add plugins
+          git diff --cached --quiet || { git commit -m "Sync skills from ome/ngff-spec" && git push; }

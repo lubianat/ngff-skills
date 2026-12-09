@@ -1,0 +1,12 @@
+{
+  "name": "ngff-skills",
+  "description": "OME-Zarr (OME-NGFF) specifications as agent skills",
+  "owner": { "name": "German BioImaging" },
+  "plugins": [
+    {
+      "name": "ngff",
+      "source": "./plugins/ngff",
+      "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ngff",
+  "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version",
+  "homepage": "https://github.com/german-bioimaging/ngff-skills",
+  "author": {
+    "name": "German BioImaging"
+  }
+}
