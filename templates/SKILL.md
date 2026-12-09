@@ -5,11 +5,12 @@ description: OME-Zarr (OME-NGFF) __VERSION__ specification with its JSON schemas
 
 # OME-Zarr __VERSION__
 
-Generated from [ome/ngff-spec](https://github.com/ome/ngff-spec) branch `__VERSION__`, commit `__SHA__`.
+Generated from [ome/ngff-spec](https://github.com/ome/ngff-spec) __REF__, commit `__SHA__`.
 The files here are authoritative; do not rely on memory of the spec.
+__NOTE__
 
 - `spec.md`: the full specification text. MUST/SHOULD/MAY follow RFC 2119. Read the relevant section before writing or judging metadata.
-- `schemas/*.schema`: JSON Schemas (draft 2020-12). `strict_*` variants also enforce SHOULDs.
+- `schemas/*.schema`: JSON Schemas (draft 2020-12). `strict_*` variants, where present, also enforce SHOULDs.
 - `examples/<kind>/*.json`: metadata examples, included by `spec.md`. `.config.json` in each folder names the schema they target. Some carry `//` comments for illustration; real metadata MUST NOT.
 
 Which version a store uses: 0.4 is Zarr v2: metadata in `.zattrs`, `version` inside each object (`multiscales[]`, `plate`, `well`, ...).
