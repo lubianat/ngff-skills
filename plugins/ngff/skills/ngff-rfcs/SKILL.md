@@ -5,7 +5,7 @@ description: OME-NGFF RFCs from ome/ngff, the proposals and decisions behind OME
 
 # OME-NGFF RFCs
 
-Main text of each RFC from [ome/ngff](https://github.com/ome/ngff/tree/main/rfc) `rfc/`, commit `ce105dc`.
+Main text of each RFC from [ome/ngff](https://github.com/ome/ngff/tree/main/rfc) `rfc/`, commit `02eadcf`.
 Reviews, comments and responses are not included; they are under `rfc/<N>/` on GitHub.
 
 An RFC is not the spec. Only RFCs in an S status have changed the spec, and the normative text is in the matching `ngff-<version>` skill.
