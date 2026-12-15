@@ -6,7 +6,7 @@
     {
       "name": "ngff",
       "source": "./plugins/ngff",
-      "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version"
+      "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version, plus RFCs, user stories, software and contributors"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # ngff-skills
 
-The [OME-Zarr (OME-NGFF) specification](https://github.com/ome/ngff-spec) packaged as agent skills: one skill per spec version (releases and 0.9 development tags), each with the full spec text, the JSON schemas, the examples and an offline validator, plus one skill with the main text of the [RFCs](https://github.com/ome/ngff/tree/main/rfc).
+The [OME-Zarr (OME-NGFF) specification](https://github.com/ome/ngff-spec) packaged as agent skills: one skill per spec version (releases and 0.9 development tags), each with the full spec text, the JSON schemas, the examples and an offline validator, plus one skill with the main text of the [RFCs](https://github.com/ome/ngff/tree/main/rfc) and three with community data: [user stories](https://github.com/German-BioImaging/ome-zarr-stories), [software](https://github.com/German-BioImaging/ome-zarr-resources) and [contributors](https://github.com/German-BioImaging/ome-zarr-acknowledgments).
 
 ## How to use
 
@@ -28,6 +28,9 @@ To check, type `/ngff` in the prompt: the list of suggestions should show the sk
 | `/ngff:ngff-0-6` | OME-Zarr 0.6 (adds coordinate systems and transformations) |
 | `/ngff:ngff-0-9-dev1`, `/ngff:ngff-0-9-dev2` | Development snapshots of the next version; not releases |
 | `/ngff:ngff-rfcs` | The RFCs behind the spec: proposals, rationale and status |
+| `/ngff:ome-zarr-stories` | User stories: what people need from OME-Zarr and how well each version supports it |
+| `/ngff:ome-zarr-resources` | Software that works with or mentions OME-Zarr, with activity and releases |
+| `/ngff:ome-zarr-acknowledgments` | People and institutions that have contributed to OME-Zarr |
 
 ### 2. Ask
 
@@ -38,6 +41,9 @@ Is the metadata in data/cells.ome.zarr valid OME-Zarr? Check it against the sche
 Write the zarr.json for a 3D image with axes c, z, y, x, 0.5 µm pixels in z and 0.1 µm in y and x, OME-Zarr 0.5.
 What changed in multiscales between 0.4 and 0.5?
 What is the status of the zipped OME-Zarr RFC, and what does it propose?
+Can OME-Zarr store a timestamp for each frame? Are there user stories about it?
+Which OME-Zarr converters had a release this year?
+Who reviewed RFC-5?
 ```
 
 Say which version you mean ("OME-Zarr 0.5") when you write new metadata.
@@ -57,7 +63,7 @@ The schemas cannot catch every rule in the spec (for example, that the arrays a 
 
 ### Keep it up to date
 
-The skills are regenerated from the spec repositories every week. To get the latest, run in a terminal (outside Claude Code), then restart Claude Code:
+The skills are regenerated from their source repositories every week. To get the latest, run in a terminal (outside Claude Code), then restart Claude Code:
 
 ```sh
 claude plugin marketplace update ngff-skills
@@ -72,12 +78,10 @@ For other agents, claude.ai or the API, copy a folder from `plugins/ngff/skills/
 
 ## Updating
 
-`plugins/ngff/skills/` is generated; do not edit it by hand. Edit `templates/` and run:
+`plugins/ngff/skills/` is generated; do not edit it by hand. Edit `templates/` and run the build, which clones the source repositories itself (needs git and [uv](https://docs.astral.sh/uv/)):
 
 ```sh
-git clone https://github.com/ome/ngff-spec
-git clone --depth 1 https://github.com/ome/ngff
-./build.sh ngff-spec ngff
+./build.sh
 ```
 
 `.github/workflows/sync.yml` does this weekly, on manual dispatch, and on a `spec-released` `repository_dispatch` event, and commits any change.
@@ -94,3 +98,4 @@ Tags of the 0.9 development series (`0.9.dev*`) are picked up automatically; cha
 
 Spec text, schemas and examples are © the OME-NGFF contributors, CC-BY-4.0, as published in ome/ngff-spec.
 RFC texts are © their authors, as published in ome/ngff.
+User stories, software list and contributor list come from the German-BioImaging repositories linked above, which do not state a license yet.

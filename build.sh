@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Regenerate plugins/ngff/skills/ from clones of ome/ngff-spec (spec versions) and ome/ngff (RFCs).
-# Usage: build.sh [path-to-ngff-spec-clone] [path-to-ngff-clone]
+# Regenerate plugins/ngff/skills/ from the source repositories listed below. Needs git and uv.
+# Usage: build.sh [DIR]   DIR holds the source clones; missing ones are cloned (default: a temporary directory)
 set -euo pipefail
-SPEC=$(realpath "${1:-ngff-spec}")
-NGFF=$(realpath "${2:-ngff}")
+SRC=$(realpath "${1:-$(mktemp -d)}")
 cd "$(dirname "$0")"
+for R in ome/ngff-spec ome/ngff German-BioImaging/ome-zarr-{acknowledgments,resources,stories}; do
+  [[ -d $SRC/${R#*/} ]] || git clone -q "https://github.com/$R" "$SRC/${R#*/}"
+done
+SPEC=$SRC/ngff-spec
+NGFF=$SRC/ngff
 SKILLS=plugins/ngff/skills
 rm -rf "$SKILLS"
 
@@ -38,3 +42,16 @@ mkdir -p "$OUT/rfcs"
     echo "| [RFC-$N](rfcs/$N.md) | $(field description) | $(field manual_status) |"
   done
 } > "$OUT/SKILL.md"
+
+# Community data from German-BioImaging: one skill per repository, named after it
+community() {  # community REPO FILE...: copy FILEs and fill in templates/REPO.md
+  local R=$1 OUT=$SKILLS/$1; shift
+  mkdir -p "$OUT"
+  (cd "$SRC/$R" && cp "$@" "$OLDPWD/$OUT/")
+  sed "s/__SHA__/$(git -C "$SRC/$R" rev-parse --short HEAD)/; s/__DATE__/$(git -C "$SRC/$R" log -1 --format=%cs)/" \
+    "templates/$R.md" > "$OUT/SKILL.md"
+}
+community ome-zarr-acknowledgments people.yaml contribs.yaml affiliation_shortener.yaml
+community ome-zarr-stories user-stories.tsv config.yaml POTENTIAL_STORIES.md
+community ome-zarr-resources dashboard.yml
+uv run -q templates/repos_tsv.py "$SRC/ome-zarr-resources/generated.yml" > "$SKILLS/ome-zarr-resources/repos.tsv"

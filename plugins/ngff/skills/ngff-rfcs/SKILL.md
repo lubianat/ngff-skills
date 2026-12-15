@@ -5,7 +5,7 @@ description: OME-NGFF RFCs from ome/ngff, the proposals and decisions behind OME
 
 # OME-NGFF RFCs
 
-Main text of each RFC from [ome/ngff](https://github.com/ome/ngff/tree/main/rfc) `rfc/`, commit `02eadcf`.
+Main text of each RFC from [ome/ngff](https://github.com/ome/ngff/tree/main/rfc) `rfc/`, commit `7e3215e`.
 Reviews, comments and responses are not included; they are under `rfc/<N>/` on GitHub.
 
 An RFC is not the spec. Only RFCs in an S status have changed the spec, and the normative text is in the matching `ngff-<version>` skill.
@@ -31,4 +31,6 @@ Status codes (defined in RFC-1): D1–D6 draft, R1–R8 under review, R9 withdra
 | [RFC-11](rfcs/11.md) | Core Concepts | D1 |
 | [RFC-12](rfcs/12.md) | Future Metadata RFC | D1 |
 | [RFC-13](rfcs/13.md) | Versioning and Support Lifecycle | D1 |
+| [RFC-14](rfcs/14.md) | Remote links/locators | D1 |
 | [RFC-15](rfcs/15.md) | snake_case naming of metadata fields | R1 |
+| [RFC-17](rfcs/17.md) | RFC-8 based HCS traits | D1 |

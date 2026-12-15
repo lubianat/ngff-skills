@@ -1,6 +1,6 @@
 {
   "name": "ngff",
-  "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version",
+  "description": "OME-Zarr (OME-NGFF) specifications, JSON schemas and examples, one skill per spec version, plus RFCs, user stories, software and contributors",
   "homepage": "https://github.com/lubianat/ngff-skills",
   "author": {
     "name": "lubianat"
