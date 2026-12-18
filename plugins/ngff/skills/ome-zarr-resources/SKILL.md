@@ -5,7 +5,7 @@ description: Catalogue of OME-Zarr software on GitHub (viewers, converters, read
 
 # OME-Zarr resources
 
-From [German-BioImaging/ome-zarr-resources](https://github.com/German-BioImaging/ome-zarr-resources), commit `fb9ab67` (2026-12-15). The [live dashboard](https://german-bioimaging.github.io/ome-zarr-resources/) is refreshed daily.
+From [German-BioImaging/ome-zarr-resources](https://github.com/German-BioImaging/ome-zarr-resources), commit `99e1b9f` (2026-12-18). The [live dashboard](https://german-bioimaging.github.io/ome-zarr-resources/) is refreshed daily.
 
 - `repos.tsv`: one line per repository in the daily scan, most starred first. `ci` is the status of the latest workflow run. The repository is at `https://github.com/<repo>`.
 - `dashboard.yml`: the hand-kept sections (`Zarr viewers`, `Zarr converters`, `Zarr readers & writers`, ...). It also lists repositories that are not in `repos.tsv`.

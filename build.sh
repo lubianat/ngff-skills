@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Regenerate plugins/ngff/skills/ from the source repositories listed below. Needs git and uv.
-# Usage: build.sh [DIR]   DIR holds the source clones; missing ones are cloned (default: a temporary directory)
+# Usage: build.sh [DIR]   DIR holds the source clones; missing ones are cloned, existing ones updated (default: a temporary directory, removed afterwards)
 set -euo pipefail
-SRC=$(realpath "${1:-$(mktemp -d)}")
+if [[ $# -gt 0 ]]; then SRC=$(realpath "$1"); else SRC=$(mktemp -d); trap 'rm -rf "$SRC"' EXIT; fi
 cd "$(dirname "$0")"
 for R in ome/ngff-spec ome/ngff German-BioImaging/ome-zarr-{acknowledgments,resources,stories}; do
-  [[ -d $SRC/${R#*/} ]] || git clone -q "https://github.com/$R" "$SRC/${R#*/}"
+  D=$SRC/${R#*/}
+  if [[ -d $D ]]; then  # reuse a clone, but bring it up to date
+    git -C "$D" fetch -q --tags --force --prune origin
+    git -C "$D" reset -q --hard origin/HEAD
+  else git clone -q "https://github.com/$R" "$D"
+  fi
 done
 SPEC=$SRC/ngff-spec
 NGFF=$SRC/ngff

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# /// script
+# dependencies = ["jsonschema"]
+# ///
 """Validate OME-Zarr metadata against the JSON schemas next to this script, offline.
 
 Usage: validate.py SCHEMA FILE...
@@ -33,7 +36,8 @@ for f in files:
         print(f"{f}: {e}")
         errors = [e]
     else:
-        doc = doc.get("attributes", doc)  # zarr.json (v3) wraps attributes
+        if isinstance(doc, dict) and "zarr_format" in doc:  # a zarr.json: metadata is under "attributes"
+            doc = doc.get("attributes", {})
         errors = sorted(validator.iter_errors(doc), key=lambda e: list(e.absolute_path))
         for e in errors:
             print(f"{f}: /{'/'.join(map(str, e.absolute_path))}: {e.message}")
